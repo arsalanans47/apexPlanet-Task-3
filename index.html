@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz & Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quiz & Weather Hub</h1>
+            <p>Test your knowledge and check the weather</p>
+        </header>
+
+        <!-- Quiz Section -->
+        <section class="quiz-section">
+            <div class="section-header">
+                <h2>🧠 Knowledge Quiz</h2>
+            </div>
+            <div class="quiz-container">
+                <div class="question-counter">
+                    <span id="questionNumber">Question 1</span>
+                    <span id="totalQuestions">of 5</span>
+                </div>
+                
+                <div class="question-container">
+                    <h3 id="question">Loading question...</h3>
+                    <div class="options" id="options">
+                        <!-- Options will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="quiz-controls">
+                    <button id="nextBtn" class="btn btn-primary" disabled>Next Question</button>
+                    <button id="restartBtn" class="btn btn-secondary" style="display: none;">Start Again</button>
+                </div>
+                
+                <div class="results" id="results" style="display: none;">
+                    <h3>Quiz Complete!</h3>
+                    <p id="score"></p>
+                    <div class="score-visual" id="scoreVisual"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section class="weather-section">
+            <div class="section-header">
+                <h2>🌤️ Weather Forecast</h2>
+            </div>
+            <div class="weather-container">
+                <div class="search-container">
+                    <input type="text" id="cityInput" placeholder="Enter city name..." class="city-input">
+                    <button id="searchBtn" class="btn btn-primary">Get Weather</button>
+                </div>
+                
+                <div class="weather-display" id="weatherDisplay" style="display: none;">
+                    <div class="weather-main">
+                        <div class="weather-icon">
+                            <img id="weatherIcon" src="" alt="Weather Icon">
+                        </div>
+                        <div class="weather-info">
+                            <h3 id="cityName"></h3>
+                            <div class="temperature" id="temperature"></div>
+                            <div class="description" id="weatherDescription"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="label">Feels like:</span>
+                            <span id="feelsLike"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Humidity:</span>
+                            <span id="humidity"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Wind Speed:</span>
+                            <span id="windSpeed"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="label">Pressure:</span>
+                            <span id="pressure"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weather-error" id="weatherError" style="display: none;">
+                    <p>City not found. Please try again.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
